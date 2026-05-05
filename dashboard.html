@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تجمع جدة الطبي - لوحة التحكم</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="medical-logo" style="width: 40px; height: 40px; font-size: 20px; border-radius: 10px; margin-bottom: 0;">✚</div>
+                <h2>تجمع جدة الطبي</h2>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" id="nav-overview" class="active" onclick="showSection('overview')">📊 نظرة عامة</a></li>
+                <li><a href="#" id="nav-appointments" onclick="showSection('appointments')">📅 المواعيد</a></li>
+                <li><a href="#" id="nav-patients" onclick="showSection('patients')">👥 المرضى</a></li>
+                <li><a href="#" id="nav-surveys" onclick="showSection('surveys')">📝 إدارة الاستبيانات</a></li>
+                <li><a href="#" id="nav-settings" onclick="showSection('settings')">⚙️ الإعدادات</a></li>
+            </ul>
+            <div class="sidebar-footer" style="margin-top: auto; padding-top: 20px;">
+                <button class="btn btn-outline" onclick="logout()" style="width: 100%;">تسجيل الخروج</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header-actions">
+                <h1 id="sectionTitle">نظرة عامة / التحليلات</h1>
+                <div class="user-profile">
+                    <span id="adminNameDisplay" style="font-weight: 700; color: var(--primary-color);">مدير النظام</span>
+                </div>
+            </header>
+
+            <!-- Overview Section -->
+            <section id="overviewSection" class="dashboard-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>إجمالي المرضى</h3>
+                        <div class="value">4,520</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>مواعيد اليوم</h3>
+                        <div class="value">38</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>الاستبيانات المكتملة</h3>
+                        <div id="totalResponses" class="value">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>معدل الرضا</h3>
+                        <div class="value">98%</div>
+                    </div>
+                </div>
+                <div class="chart-container glass" style="padding: 30px; margin-top: 20px; background: white;">
+                    <h3 style="margin-bottom: 20px; color: #495057;">إحصائيات المراجعين الأسبوعية</h3>
+                    <canvas id="salesChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Survey Management Section -->
+            <section id="surveysSection" class="dashboard-section" style="display: none;">
+                <div id="surveysMainView">
+                    <div class="header-actions">
+                        <h2>الاستبيانات الطبية</h2>
+                        <button class="btn btn-sm" onclick="openSurveyBuilder()" style="width: auto;">+ إنشاء استبيان جديد</button>
+                    </div>
+                    <div id="surveysList" class="stats-grid" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));">
+                        <!-- Surveys will be listed here -->
+                    </div>
+                </div>
+
+                <!-- Survey Builder -->
+                <div id="surveyBuilder" class="builder-container glass" style="display: none; padding: 40px; margin-top: 20px; background: white;">
+                    <div class="survey-header-card" style="padding: 0; margin-bottom: 30px;">
+                        <input type="text" id="surveyTitle" placeholder="عنوان الاستبيان (مثلاً: تقييم تجربة المريض)" style="font-size: 1.5rem; font-weight: 800; margin-bottom: 15px; border: none; border-bottom: 2px solid #eee; border-radius: 0; padding: 10px 0;">
+                        <textarea id="surveyDesc" placeholder="وصف الاستبيان أو تعليمات للمرضى..." style="border: none; border-bottom: 2px solid #eee; border-radius: 0; padding: 10px 0; min-height: 80px;"></textarea>
+                    </div>
+                    <div id="questionsList">
+                        <!-- Questions will be added here -->
+                    </div>
+                    <div class="builder-actions" style="margin-top: 30px; display: flex; gap: 15px; flex-wrap: wrap;">
+                        <button class="btn btn-outline btn-sm" onclick="addQuestion('short')">+ إجابة قصيرة</button>
+                        <button class="btn btn-outline btn-sm" onclick="addQuestion('choice')">+ خيارات متعددة</button>
+                        <button class="btn btn-outline btn-sm" onclick="addQuestion('rating')">+ تقييم (1-5)</button>
+                        <button class="btn btn-sm" onclick="saveSurvey()" style="margin-right: auto; background: var(--primary-color); width: auto;">حفظ الاستبيان</button>
+                        <button class="btn btn-sm btn-outline" onclick="closeSurveyBuilder()" style="width: auto;">إلغاء</button>
+                    </div>
+                </div>
+
+                <!-- Responses View -->
+                <div id="responsesView" style="display: none; margin-top: 30px;">
+                    <div class="header-actions">
+                        <h2 id="responseSurveyTitle">الاستجابات</h2>
+                        <button class="btn btn-sm btn-outline" onclick="closeResponsesView()" style="width: auto;">العودة للاستبيانات</button>
+                    </div>
+                    <div id="responsesList"></div>
+                </div>
+            </section>
+
+            <!-- Other sections -->
+            <section id="appointmentsSection" class="dashboard-section" style="display: none;"><h2>إدارة المواعيد</h2><p>قريباً...</p></section>
+            <section id="patientsSection" class="dashboard-section" style="display: none;"><h2>سجلات المرضى</h2><p>قريباً...</p></section>
+            <section id="settingsSection" class="dashboard-section" style="display: none;">
+                <h2>الإعدادات</h2>
+                <div class="glass" style="padding: 30px; margin-top: 20px; background: white;">
+                    <h3>إدارة حسابات المسؤولين</h3>
+                    <div id="adminAccountsList" style="margin-top: 20px;"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/survey-builder.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تجمع جدة الطبي - استبيان</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="public-survey-container">
+        <div id="surveyContent" class="survey-form-card glass" style="background: white;">
+            <div id="surveyHeader" style="text-align: center; margin-bottom: 40px;">
+                <div class="medical-logo" style="width: 60px; height: 60px; font-size: 30px; border-radius: 15px;">✚</div>
+                <h1 id="publicSurveyTitle" style="margin-top: 20px; color: var(--primary-color);">جاري التحميل...</h1>
+                <p id="publicSurveyDesc" style="color: #6c757d; margin-top: 10px;"></p>
+            </div>
+            <hr style="margin: 30px 0; border: 0; border-top: 1px solid #eee;">
+            <form id="publicSurveyForm">
+                <div id="publicQuestionsList"></div>
+                <button type="submit" class="btn" style="margin-top: 30px; font-size: 1.1rem;">إرسال الإجابات</button>
+            </form>
+        </div>
+        <div id="thankYouMessage" class="glass" style="display: none; padding: 60px; text-align: center; background: white;">
+            <div class="medical-logo" style="background: #28a745; margin-bottom: 20px;">✓</div>
+            <h1 style="color: #28a745;">شكراً لك!</h1>
+            <p style="font-size: 1.1rem; color: #6c757d;">تم استلام إجاباتك بنجاح. نحن نقدر وقتك وملاحظاتك لتحسين خدماتنا.</p>
+            <button class="btn" style="margin-top: 30px; width: auto; padding: 12px 40px;" onclick="location.reload()">إرسال رد آخر</button>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/survey-public.js"></script>
+</body>
+</html>
